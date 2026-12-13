@@ -4,13 +4,13 @@
 
 **Servicios vecinales entre vecinos: consulta, ofrece y postula.**
 
-API RESTful construida con Django REST Framework, autenticación JWT y MySQL.
+API RESTful construida con Django REST Framework, autenticación JWT y MariaDB.
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-6.0.7-092E20?logo=django&logoColor=white)
 ![DRF](https://img.shields.io/badge/DRF-3.18.3-A30000)
 ![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
 
 </div>
 
@@ -83,7 +83,7 @@ User (Django) ──1:1── Cliente ──1:N── Servicio
 | Python / Django 6.0.7 | Framework base |
 | Django REST Framework 3.18.3 | Serializers, vistas y respuestas JSON |
 | Simple JWT 5.5.1 | Autenticación con tokens JWT |
-| MySQL + PyMySQL | Base de datos |
+| MariaDB + HeidiSQL + PyMySQL | Base de datos, administrada con HeidiSQL (Django la usa mediante su backend `mysql`, compatible con MariaDB) |
 | Pillow | Manejo de imágenes (`ImageField`) |
 | Postman y Bruno | Clientes HTTP para demostrar la API |
 
@@ -94,7 +94,7 @@ User (Django) ──1:1── Cliente ──1:N── Servicio
 ### 1. Requisitos previos
 
 - Python 3.12 o superior
-- MySQL en ejecución
+- MariaDB en ejecución y un cliente para administrarla (se usó HeidiSQL)
 - Git
 
 ### 2. Clonar e instalar
@@ -111,17 +111,19 @@ pip install -r requirements.txt
 
 ### 3. Crear la base de datos
 
-En MySQL:
+Desde **HeidiSQL** (o cualquier cliente de MariaDB), conéctate al servidor y ejecuta en la pestaña *Consulta*:
 
 ```sql
 CREATE DATABASE VeciServicios CHARACTER SET utf8mb4;
 ```
 
+También puedes crearla con clic derecho sobre la conexión → *Crear nuevo* → *Base de datos*, con el nombre `VeciServicios`.
+
 ### 4. Configurar credenciales
 
 Por seguridad, las credenciales **no se incluyen en el repositorio**. Abre `proyecto/settings.py` y completa:
 
-- `DATABASES` → `USER` y `PASSWORD` de tu MySQL (la base se llama `VeciServicios`).
+- `DATABASES` → `USER` y `PASSWORD` de tu MariaDB (la base se llama `VeciServicios`).
 - `SECRET_KEY` → una clave propia.
 
 ### 5. Migrar y ejecutar
@@ -351,7 +353,6 @@ VeciProyecto/
 ---
 
 ## 👤 Adrieel Rubilar
-
 
 **Tu Nombre** — Backend con Framework Django · Cuarta Evaluación, Primavera 2026
 Profesor: Jorge Saavedra Rubilar
