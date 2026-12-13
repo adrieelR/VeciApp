@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="tituloLogo">
+  <title id="tituloLogo">Logo de VeciApp</title>
+  <rect width="64" height="64" rx="16" fill="#1F7A5C"/>
+  <path d="M13 32L32 16l19 16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 29v19h26V29" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="37" width="8" height="11" rx="2" fill="#F2B84B"/>
+  <circle cx="46" cy="18" r="4" fill="#F2B84B"/>
+</svg>

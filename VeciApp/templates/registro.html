@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}VeciApp - Registro{% endblock %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+
+        <div class="card auth-card mt-3">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="text-center mb-4">
+                    <img src="{% static 'img/logo-veciapp.png' %}" alt="VeciApp" class="auth-logo">
+                    <h1 class="h3 fw-bold mb-1">Crear cuenta</h1>
+                    <p class="text-muted mb-0">Regístrate para publicar y solicitar servicios en tu barrio.</p>
+                </div>
+
+                {% if user_form.non_field_errors %}
+                <div class="alert alert-danger py-2" role="alert">
+                    {% for error in user_form.non_field_errors %}
+                    <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if cliente_form.non_field_errors %}
+                <div class="alert alert-danger py-2" role="alert">
+                    {% for error in cliente_form.non_field_errors %}
+                    <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post" novalidate class="formulario-veci">
+                    {% csrf_token %}
+
+                    <h2 class="h5 fw-bold mb-3">Datos de la cuenta</h2>
+                    <div class="row g-3">
+                        {% for campo in user_form %}
+                        <div class="col-md-6{% if campo.errors %} campo-error{% endif %}">
+                            <label for="{{ campo.id_for_label }}" class="form-label">
+                                {{ campo.label }}{% if campo.field.required %} <span class="text-danger">*</span>{% endif %}
+                            </label>
+                            {{ campo }}
+                            {% if campo.help_text %}
+                            <div class="form-text">{{ campo.help_text }}</div>
+                            {% endif %}
+                            {% for error in campo.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h2 class="h5 fw-bold mb-3">Datos personales</h2>
+                    <div class="row g-3">
+                        {% for campo in cliente_form %}
+                        <div class="{% if campo.name == 'calle_y_numero' %}col-12{% else %}col-md-6{% endif %}{% if campo.errors %} campo-error{% endif %}">
+                            <label for="{{ campo.id_for_label }}" class="form-label">
+                                {{ campo.label }}{% if campo.field.required %} <span class="text-danger">*</span>{% endif %}
+                            </label>
+                            {{ campo }}
+                            {% if campo.help_text %}
+                            <div class="form-text">{{ campo.help_text }}</div>
+                            {% endif %}
+                            {% for error in campo.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4">
+                        <a href="{% url 'login' %}" class="text-success text-decoration-none small">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Ya tengo una cuenta
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Crear cuenta
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

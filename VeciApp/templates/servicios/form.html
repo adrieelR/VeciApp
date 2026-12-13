@@ -1,0 +1,38 @@
+<form enctype="multipart/form-data" method="post" class="formulario-veci">
+    {% csrf_token %}
+
+    {% for error in formulario.non_field_errors %}
+    <div class="alert alert-danger py-2">{{ error }}</div>
+    {% endfor %}
+
+    <div class="row g-3">
+        {% for campo in formulario %}
+        <div class="{% if campo.name == 'descripcion' or campo.name == 'imagen' %}col-12{% else %}col-md-6{% endif %}{% if campo.errors %} campo-error{% endif %}">
+
+            <label for="{{ campo.id_for_label }}" class="form-label">
+                {{ campo.label }}{% if campo.field.required %} <span class="text-danger">*</span>{% endif %}
+            </label>
+
+            {% if campo.field.widget.input_type == 'file' %}
+                {% if formulario.instance.imagen %}
+                <div class="mb-2">
+                    <img src="{{ formulario.instance.imagen.url }}" height="80" class="rounded border" alt="Imagen actual">
+                </div>
+                {% endif %}
+                <input type="file" class="form-control" name="{{ campo.name }}" id="{{ campo.id_for_label }}">
+            {% else %}
+                {{ campo }}
+            {% endif %}
+
+            {% for error in campo.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+        <a class="btn btn-outline-secondary" href="{% url 'servicios' %}" role="button">Cancelar</a>
+        <button class="btn btn-success" type="submit">Guardar</button>
+    </div>
+</form>

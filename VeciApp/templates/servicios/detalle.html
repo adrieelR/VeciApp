@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block titulo %}{{ servicio.titulo }}{% endblock %}
+
+{% block contenido %}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'servicios' %}">Servicios</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ servicio.titulo }}</li>
+    </ol>
+</nav>
+
+<div class="row g-4 align-items-start">
+
+    <div class="col-md-6">
+        {% if servicio.imagen %}
+        <img src="{{ servicio.imagen.url }}" class="detalle-imagen" alt="Foto de {{ servicio.titulo }}">
+        {% else %}
+        <div class="detalle-imagen-vacia">
+            <i class="fa-regular fa-image fa-4x" aria-hidden="true"></i>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-6">
+        <small class="text-muted text-uppercase">{{ servicio.get_categoria_display }}</small>
+        <h1 class="fw-bold mt-1">{{ servicio.titulo }}</h1>
+        <p class="text-muted mb-3">Ofrecido por {{ servicio.cliente.nombre }} {{ servicio.cliente.apellido }}</p>
+        <span class="badge-precio fs-6 mb-4">${{ servicio.sueldo |intcomma }} / h</span>
+        {% if servicio.descripcion %}
+        <h2 class="h5 fw-bold">Descripción</h2>
+        <p>{{ servicio.descripcion }}</p>
+        {% endif %}
+
+        <div class="card detalle-contacto mb-4">
+            <ul class="list-group list-group-flush">
+                {% if user.is_authenticated and servicio.cliente.telefono %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted"><i class="fa-solid fa-phone" aria-hidden="true"></i> Teléfono</span>
+                    <a href="tel:{{ servicio.cliente.telefono }}" class="text-success">{{ servicio.cliente.telefono }}</a>
+                </li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Correo</span>
+                    <a href="mailto:{{ servicio.cliente.correo }}" class="text-success">{{ servicio.cliente.correo }}</a>
+                </li>
+                {% endif %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Dirección</span>
+                    <span>{{ servicio.cliente.calle_y_numero }}, {{ servicio.cliente.get_comuna_display }}</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-outline-secondary" href="{% url 'servicios' %}" role="button">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver
+            </a>
+            {% if user.is_authenticated and user.cliente and servicio.cliente.usuario != user %}
+            <a class="btn btn-success" href="{% url 'solicitud' servicio.id %}" role="button">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Solicitar
+            </a>
+            {% endif %}
+            {% if user.is_authenticated and servicio.cliente.usuario == user %}
+            <a class="btn btn-outline-success" href="{% url 'editar' servicio.id %}" role="button">
+                <i class="fa-solid fa-pencil" aria-hidden="true"></i> Editar
+            </a>
+            <a class="btn btn-outline-danger btnEliminacion" href="{% url 'eliminar' servicio.id %}" role="button">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i> Borrar
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

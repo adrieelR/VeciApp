@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block titulo %}VeciApp - Nosotros{% endblock %}
+
+{% block contenido %}
+
+<section class="hero-suave mb-5">
+    <h1 class="display-5 fw-bold">Conoce a <span class="text-success">VeciApp</span></h1>
+    <p class="lead mb-0 mx-auto texto-angosto">
+        Somos una empresa que desarrolla software para mini empresas y para la comunidad vecinal.
+    </p>
+</section>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body p-4">
+                <span class="icono-panel"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
+                <h2 class="h5 fw-bold">Quiénes somos</h2>
+                <p class="text-muted mb-0">
+                    Un equipo dedicado a crear herramientas simples para las juntas de vecinos y los pequeños negocios del barrio.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body p-4">
+                <span class="icono-panel"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+                <h2 class="h5 fw-bold">El problema</h2>
+                <p class="text-muted mb-0">
+                    En los barrios hay personas con oficios y conocimientos muy útiles, pero los vecinos no siempre saben a quién acudir. Faltaba un lugar donde esos servicios estuvieran ordenados y a la vista.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body p-4">
+                <span class="icono-panel"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                <h2 class="h5 fw-bold">Nuestra solución</h2>
+                <p class="text-muted mb-0">
+                    VeciApp reúne en un solo lugar los servicios que ofrecen los vecinos: clases, oficios, cuidados y más, para que encontrar ayuda en el barrio sea fácil.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mb-5">
+    <h2 class="h3 fw-bold text-center mb-4">Cómo funciona</h2>
+
+    <div class="row g-4">
+        <div class="col-sm-6 col-lg-3 text-center">
+            <span class="paso-numero">1</span>
+            <h3 class="h6 fw-bold">Se publica el servicio</h3>
+            <p class="text-muted small mb-0">Cada persona aparece con su nombre, foto, categoría, descripción y sueldo en horas.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 text-center">
+            <span class="paso-numero">2</span>
+            <h3 class="h6 fw-bold">Los vecinos exploran</h3>
+            <p class="text-muted small mb-0">Recorren el listado y abren el detalle de cada servicio para conocerlo mejor.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 text-center">
+            <span class="paso-numero">3</span>
+            <h3 class="h6 fw-bold">Se ponen en contacto</h3>
+            <p class="text-muted small mb-0">El detalle muestra teléfono, correo y dirección para coordinar directamente.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 text-center">
+            <span class="paso-numero">4</span>
+            <h3 class="h6 fw-bold">El administrador cuida el listado</h3>
+            <p class="text-muted small mb-0">Agrega, edita o elimina servicios para mantener la información al día.</p>
+        </div>
+    </div>
+</section>
+
+<div class="text-center mb-4">
+    <a class="btn btn-success btn-lg" href="{% url 'servicios' %}" role="button">Ver los servicios</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block titulo %}VeciApp - Inicio{% endblock %}
+
+{% block contenido %}
+
+<section class="hero-veci mb-5">
+    <div class="hero-contenido">
+        <span class="hero-eyebrow">
+            <i class="fa-solid fa-people-roof" aria-hidden="true"></i> Servicios entre vecinos
+        </span>
+        <h1 class="mt-3 mb-3">Bienvenido a VeciApp</h1>
+        <p class="lead mb-2">Aquí podrás ver los servicios que publican tus vecinos para la comunidad vecinal.</p>
+        <p class="hero-nota mb-4">Si ofreces un servicio, agrégalo ahora mismo.</p>
+        <div class="hero-acciones">
+            <a class="btn btn-ambar btn-lg" href="{% url 'servicios' %}" role="button">
+                <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> Ver servicios
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="{% url 'crear' %}" role="button">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Publicar servicio
+            </a>
+        </div>
+    </div>
+
+    <svg class="hero-ilustracion d-none d-xl-block" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 128 L82 76 L144 128"/>
+            <path d="M38 118 V196 H126 V118"/>
+            <rect x="70" y="152" width="24" height="44" rx="3" fill="#F2B84B" stroke="none"/>
+            <path d="M150 150 L210 100 L270 150"/>
+            <path d="M168 140 V196 H252 V140"/>
+            <rect x="198" y="164" width="22" height="32" rx="3" fill="#F2B84B" stroke="none"/>
+            <path d="M258 172 L306 132 L354 172"/>
+            <path d="M272 164 V196 H340 V164"/>
+        </g>
+        <circle cx="292" cy="58" r="16" fill="#F2B84B" opacity="0.9"/>
+    </svg>
+</section>
+
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="seccion-titulo h3 mb-2">Explora por categoría</h2>
+        <p class="text-muted mb-0">Encuentra el servicio que necesitas en tu barrio.</p>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 g-lg-4">
+        <div class="col">
+            <a class="card categoria-card" href="{% url 'servicios' %}">
+                <span class="categoria-icono"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
+                <span class="categoria-nombre">Profesor/a</span>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card categoria-card" href="{% url 'servicios' %}">
+                <span class="categoria-icono"><i class="fa-solid fa-wrench" aria-hidden="true"></i></span>
+                <span class="categoria-nombre">Gasfiter</span>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card categoria-card" href="{% url 'servicios' %}">
+                <span class="categoria-icono"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                <span class="categoria-nombre">Electricista</span>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card categoria-card" href="{% url 'servicios' %}">
+                <span class="categoria-icono"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
+                <span class="categoria-nombre">Cuidados</span>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card categoria-card" href="{% url 'servicios' %}">
+                <span class="categoria-icono"><i class="fa-solid fa-hammer" aria-hidden="true"></i></span>
+                <span class="categoria-nombre">Albañil</span>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card categoria-card" href="{% url 'servicios' %}">
+                <span class="categoria-icono"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></span>
+                <span class="categoria-nombre">Otros</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="seccion-titulo h3 mb-2">Cómo funciona</h2>
+        <p class="text-muted mb-0">Tres pasos para conectar con tus vecinos.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card paso-card">
+                <span class="paso-icono"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
+                <p class="paso-etiqueta">Paso 1</p>
+                <h3 class="h5 fw-bold mb-2">Publica tu servicio</h3>
+                <p class="text-muted mb-0">Crea una cuenta y muestra a tus vecinos lo que sabes hacer.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card paso-card">
+                <span class="paso-icono"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+                <p class="paso-etiqueta">Paso 2</p>
+                <h3 class="h5 fw-bold mb-2">Encuentra lo que necesitas</h3>
+                <p class="text-muted mb-0">Explora las categorías y revisa el detalle de cada servicio.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card paso-card">
+                <span class="paso-icono"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+                <p class="paso-etiqueta">Paso 3</p>
+                <h3 class="h5 fw-bold mb-2">Contacta y coordina</h3>
+                <p class="text-muted mb-0">Inicia sesión para ver el teléfono y el correo del proveedor.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if servicio %}
+
+<section class="mb-4">
+    <div class="mb-3">
+        <h2 class="seccion-titulo h4 mb-1">Algunos de nuestros servicios</h2>
+        <p class="text-muted mb-0">Una muestra de lo que ofrecen los vecinos.</p>
+    </div>
+
+    <div class="cinta">
+        <div class="cinta-pista{% if servicio|length > 3 %} anima{% endif %}">
+
+            {% for vuelta in "12" %}
+            {% for item in servicio|slice:":5" %}
+            <div class="cinta-carta{% if forloop.parentloop.last %} cinta-copia{% endif %}" {% if forloop.parentloop.last %}aria-hidden="true"{% endif %}>
+                <div class="card h-100">
+
+                    {% if item.imagen %}
+                    <img src="{{ item.imagen.url }}" class="card-img-top card-img-servicio" alt="Foto de {{ item.titulo }}">
+                    {% else %}
+                    <div class="servicio-imagen-vacia">
+                        <i class="fa-regular fa-image fa-3x" aria-hidden="true"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <small class="text-muted text-uppercase">{{ item.get_categoria_display }}</small>
+                            <span class="badge-precio">${{ item.sueldo |intcomma }} / h</span>
+                        </div>
+                        <h5 class="card-title">{{ item.titulo }}</h5>
+                        <p class="card-text text-muted small mb-0">
+                            {{ item.cliente.nombre }}{% if item.descripcion %} · {{ item.descripcion|truncatechars:60 }}{% endif %}
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="text-center mt-3">
+        <a class="btn btn-success" href="{% url 'servicios' %}" role="button">Ver todos los servicios</a>
+    </div>
+</section>
+
+{% endif %}
+
+{% endblock %}

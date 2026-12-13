@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block titulo %}Servicios{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+    <div>
+        <h1 class="h2 mb-1">Servicios de los vecinos</h1>
+        <p class="text-muted mb-0">Encuentra a un vecino que te ayude, o ofrece tu propio servicio a la comunidad.</p>
+    </div>
+    {% if user.is_authenticated and user.cliente %}
+    <a class="btn btn-success" href="{% url 'crear' %}" role="button">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo servicio
+    </a>
+    {% endif %}
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    {% for item in servicio %}
+    <div class="col">
+        <div class="card card-hover h-100">
+
+            {% if item.imagen %}
+            <img src="{{ item.imagen.url }}" class="card-img-top card-img-servicio" alt="Foto de {{ item.titulo }}">
+            {% else %}
+            <div class="servicio-imagen-vacia">
+                <i class="fa-regular fa-image fa-3x" aria-hidden="true"></i>
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <small class="text-muted text-uppercase">{{ item.get_categoria_display }}</small>
+                    <span class="badge-precio">${{ item.sueldo|intcomma }} / h</span>
+                </div>
+                <h5 class="card-title">{{ item.titulo }}</h5>
+                <p class="card-text text-muted small mb-0">
+                    {{ item.cliente.nombre }}{% if item.descripcion %} · {{ item.descripcion|truncatechars:70 }}{% endif %}
+                </p>
+            </div>
+
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <a class="btn btn-sm btn-success" href="{% url 'detalle' item.id %}" role="button">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i> Detalle
+                </a>
+                {% if user.is_authenticated and item.cliente.usuario == user %}
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-success" href="{% url 'editar' item.id %}" role="button">
+                        <i class="fa-solid fa-pencil" aria-hidden="true"></i> Editar
+                    </a>
+                    <a class="btn btn-sm btn-outline-danger btnEliminacion" href="{% url 'eliminar' item.id %}" role="button">
+                        <i class="fa-solid fa-trash" aria-hidden="true"></i> Borrar
+                    </a>
+                </div>
+                {% endif %}
+                {% if user.is_authenticated and user.cliente and item.cliente.usuario != user %}
+                <a class="btn btn-sm btn-success" href="{% url 'solicitud' item.id %}" role="button">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Solicitar
+                </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="estado-vacio">
+            <i class="fa-regular fa-folder-open fa-2x mb-3" aria-hidden="true"></i>
+            <p class="text-muted mb-3">Todavía no hay servicios publicados.</p>
+            {% if user.is_authenticated and user.cliente %}
+            <a class="btn btn-success" href="{% url 'crear' %}">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar el primer servicio
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

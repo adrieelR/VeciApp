@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block titulo %}Mis solicitudes{% endblock %}
+
+{% block contenido %}
+
+<div class="page-header">
+    <div>
+        <h1 class="h2 mb-1">Mis solicitudes</h1>
+        <p class="text-muted mb-0">Aquí puedes revisar las solicitudes que enviaste a tus vecinos.</p>
+    </div>
+    <a class="btn btn-outline-success" href="{% url 'servicios' %}" role="button">
+        <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> Ver servicios
+    </a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for solicitud in solicitudes %}
+    <div class="col">
+        <div class="card card-hover h-100">
+
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <small class="text-muted text-uppercase">{{ solicitud.servicio.get_categoria_display }}</small>
+                    {% if solicitud.estado == 'pendiente' %}
+                    <span class="badge bg-warning text-dark">{{ solicitud.get_estado_display }}</span>
+                    {% elif solicitud.estado == 'en_proceso' %}
+                    <span class="badge bg-info text-dark">{{ solicitud.get_estado_display }}</span>
+                    {% else %}
+                    <span class="badge bg-success">{{ solicitud.get_estado_display }}</span>
+                    {% endif %}
+                </div>
+
+                <h2 class="h5 card-title">{{ solicitud.servicio.titulo }}</h2>
+                <p class="text-muted small mb-2">
+                    Ofrecido por {{ solicitud.servicio.cliente.nombre }} {{ solicitud.servicio.cliente.apellido }}
+                </p>
+                <span class="badge-precio">${{ solicitud.servicio.sueldo|intcomma }} / h</span>
+            </div>
+
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <small class="text-muted">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i> Enviada el {{ solicitud.fecha_solicitud|date:"d/m/Y" }}
+                </small>
+                <a class="btn btn-sm btn-success" href="{% url 'detalle' solicitud.servicio.id %}" role="button">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i> Ver servicio
+                </a>
+            </div>
+
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="estado-vacio">
+            <i class="fa-regular fa-clipboard fa-2x mb-3" aria-hidden="true"></i>
+            <p class="text-muted mb-3">Todavía no has enviado solicitudes.</p>
+            <a class="btn btn-success" href="{% url 'servicios' %}" role="button">
+                <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> Buscar un servicio
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
