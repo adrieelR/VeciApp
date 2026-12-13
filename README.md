@@ -352,7 +352,7 @@ VeciProyecto/
 
 ---
 
-## 👤 Adrieel Rubilar
+## 👤 Autoría
 
-**Tu Nombre** — Backend con Framework Django · Cuarta Evaluación, Primavera 2026
+**Adrieel Rubilar** — Backend con Framework Django · Cuarta Evaluación, 2026
 Profesor: Jorge Saavedra Rubilar
